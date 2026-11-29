@@ -1,55 +1,69 @@
-# Prerequisites
-*.d
-
-# Object files
+# ---- Kernel build artifacts ----
 *.o
-*.ko
-*.obj
-*.elf
-
-# Linker output
-*.ilk
-*.map
-*.exp
-
-# Precompiled Headers
-*.gch
-*.pch
-
-# Libraries
-*.lib
+*.o.*
 *.a
-*.la
-*.lo
-
-# Shared objects (inc. Windows DLLs)
-*.dll
-*.so
-*.so.*
-*.dylib
-
-# Executables
-*.exe
-*.out
-*.app
-*.i*86
-*.x86_64
-*.hex
-
-# Debug files
-*.dSYM/
-*.su
-*.idb
-*.pdb
-
-# Kernel Module Compile Results
-*.mod*
+*.s
+*.ko
+*.ko.*
+*.mod
+*.mod.c
 *.cmd
-.tmp_versions/
-modules.order
-Module.symvers
-Mkfile.old
-dkms.conf
-
-# debug information files
+*.symvers
+*.order
+*.tmp
+.tmp_*
+*.dtb
+*.dtbo
 *.dwo
+
+# ---- Generated config / kbuild output ----
+.config
+.config.*
+!.config.old
+include/config/
+include/generated/
+arch/*/include/generated/
+arch/*/boot/compressed/
+scripts/basic/
+scripts/kconfig/*.o
+Module.symvers
+modules.order
+
+# ---- Kernel images ----
+bzImage
+bzImage.*
+bzImage-*
+vmlinux
+vmlinux.*
+vmlinux-*
+Image
+Image.gz
+Image.bz2
+zImage
+uImage
+System.map
+
+# ---- Module trees and images ----
+modules/
+modules-*/
+*.vhdx
+*.img
+*.vhd
+staging/
+perf/
+
+# ---- Build logs ----
+*.log
+build.log
+build.err
+
+# ---- Keep the curated config this repo ships ----
+!configs/config-wsl-7.3.6
+
+# ---- Editors / OS ----
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
